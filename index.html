@@ -63,7 +63,7 @@
 
     .portal-shell {
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       position: relative;
       z-index: 2;
       background: rgba(255, 255, 255, 0.96);
@@ -123,7 +123,6 @@
       color: var(--blue-dark);
     }
 
-    /* Thanh liên kết điều hướng giống bài 11 */
     .link-nav {
       display: flex;
       flex-wrap: wrap;
@@ -152,7 +151,6 @@
       transform: translateY(-1px);
     }
 
-    /* Khung iframe hiển thị nội dung */
     .iframe-frame-wrap {
       border: 2px solid #bae6fd;
       border-radius: 20px;
@@ -163,8 +161,8 @@
     iframe[name="iframe"] {
       display: block;
       width: 100%;
-      max-width: 650px;
-      height: 650px;
+      max-width: 680px;
+      height: 760px;
       margin: 0 auto;
       border: none;
       background: transparent;
@@ -173,7 +171,7 @@
     @media (max-width: 680px) {
       iframe[name="iframe"] {
         max-width: 100%;
-        height: 760px;
+        height: 880px;
       }
       .stats-strip {
         grid-template-columns: 1fr;
@@ -205,7 +203,6 @@
       </div>
     </div>
 
-    <!-- Các liên kết trỏ vào iframe -->
     <nav class="link-nav">
       <a href="#the-thao" target="iframe" onclick="renderView('the-thao', this)">⚽ Câu lạc bộ Thể thao</a>
       <a href="#nghe-thuat" target="iframe" onclick="renderView('nghe-thuat', this)">🎨 Câu lạc bộ Nghệ thuật</a>
@@ -213,7 +210,7 @@
     </nav>
 
     <div class="iframe-frame-wrap">
-      <iframe name="iframe" width="650" height="650" title="Khung hiển thị nội dung"></iframe>
+      <iframe name="iframe" width="650" height="760" title="Khung hiển thị nội dung"></iframe>
     </div>
   </div>
 
@@ -274,7 +271,7 @@
             display: block;
             font-weight: 700;
             color: #0f294a;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
             font-size: 14px;
           }
           input[type="text"], input[type="date"], select {
@@ -290,23 +287,32 @@
             border-color: #0284c7;
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25);
           }
-          .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+          .opts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 8px;
+          }
+          .opts.inline-gender {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+          }
           .pill {
             display: inline-flex;
             align-items: center;
             gap: 6px;
             background: #e0f2fe;
             border: 1px solid #7dd3fc;
-            padding: 6px 12px;
+            padding: 7px 11px;
             border-radius: 10px;
             font-weight: 600;
             font-size: 13.5px;
             cursor: pointer;
           }
-          .pill input { accent-color: #1d4ed8; }
+          .pill input { accent-color: #1d4ed8; flex-shrink: 0; }
           input[type="submit"] {
             width: 100%;
-            margin-top: 6px;
+            margin-top: 8px;
             padding: 11px;
             border: none;
             border-radius: 12px;
@@ -360,6 +366,10 @@
               <h3>🏸 Cầu lông & Điền kinh</h3>
               <p>Giúp tái tạo năng lượng tích cực, giữ tinh thần sảng khoái để học tập hiệu quả hơn.</p>
             </div>
+            <div class="clb-item">
+              <h3>⚽ Bóng đá & Thể dục nhịp điệu</h3>
+              <p>Giao lưu, giải tỏa áp lực mùa thi và gắn kết tập thể học sinh toàn trường.</p>
+            </div>
           </div>
         `;
       } else if (viewName === 'nghe-thuat') {
@@ -373,6 +383,10 @@
             <div class="clb-item">
               <h3>🖌️ Mỹ thuật, Poster & Truyền thông</h3>
               <p>Lưu giữ kỷ niệm tuổi học trò và lan tỏa năng lượng tích cực mùa cuối cấp.</p>
+            </div>
+            <div class="clb-item">
+              <h3>🎭 Kịch nghệ, MC & Nhiếp ảnh</h3>
+              <p>Rèn sự tự tin trước đám đông và ghi lại những khoảnh khắc đáng nhớ của năm cuối cấp.</p>
             </div>
           </div>
         `;
@@ -401,7 +415,7 @@
 
                 <div class="row">
                   <label class="lbl">Giới tính:</label>
-                  <div class="opts">
+                  <div class="opts inline-gender">
                     <label class="pill"><input type="radio" name="gender" value="Nam" required> Nam</label>
                     <label class="pill"><input type="radio" name="gender" value="Nữ"> Nữ</label>
                   </div>
@@ -413,6 +427,14 @@
                     <label class="pill"><input type="checkbox" name="subjects" value="Toán"> Toán</label>
                     <label class="pill"><input type="checkbox" name="subjects" value="Văn"> Văn</label>
                     <label class="pill"><input type="checkbox" name="subjects" value="Ngoại ngữ"> Ngoại ngữ</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Vật lí"> Vật lí</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Hóa học"> Hóa học</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Sinh học"> Sinh học</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Lịch sử"> Lịch sử</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Địa lí"> Địa lí</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="GDKT & Pháp luật"> GDKT &amp; Pháp luật</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Tin học"> Tin học</label>
+                    <label class="pill"><input type="checkbox" name="subjects" value="Công nghệ"> Công nghệ</label>
                   </div>
                 </div>
 
@@ -421,6 +443,12 @@
                   <select id="combo" name="combo" required>
                     <option value="Khoa học tự nhiên">Khoa học tự nhiên</option>
                     <option value="Khoa học xã hội">Khoa học xã hội</option>
+                    <option value="A00 (Toán - Lý - Hóa)">A00 (Toán - Lý - Hóa)</option>
+                    <option value="A01 (Toán - Lý - Anh)">A01 (Toán - Lý - Anh)</option>
+                    <option value="B00 (Toán - Hóa - Sinh)">B00 (Toán - Hóa - Sinh)</option>
+                    <option value="C00 (Văn - Sử - Địa)">C00 (Văn - Sử - Địa)</option>
+                    <option value="D01 (Toán - Văn - Anh)">D01 (Toán - Văn - Anh)</option>
+                    <option value="Tổ hợp tự chọn khác">Tổ hợp tự chọn khác</option>
                   </select>
                 </div>
 
@@ -456,9 +484,7 @@
       frame.srcdoc = '<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8">' + getInnerStyles() + '</head><body>' + bodyHtml + '</body></html>';
     }
 
-    // Mặc định mở sẵn form Đăng kí trong iframe khi vừa tải trang
     renderView('dang-ky', document.querySelector('.link-nav a[href="#dang-ky"]'));
   </script>
 </body>
 </html>
-
