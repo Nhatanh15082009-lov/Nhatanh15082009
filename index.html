@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐼 Cổng Thông Tin Học Sinh - Trường THCS & THPT Cô Tô</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1b4332;
+      --green-main: #2d6a4f;
+      --green-medium: #40916c;
+      --green-light: #74c69d;
+      --green-pastel: #d8f3dc;
+      --green-bg: #f0fdf4;
+      --cream: #fefae0;
+      --text-dark: #1e293b;
+      --card-bg: rgba(255, 255, 255, 0.94);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--green-bg);
+      background-image:
+        radial-gradient(#95d5b2 1.2px, transparent 1.2px),
+        radial-gradient(#b7e4c7 1.2px, var(--green-bg) 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Hiệu ứng lá trúc rơi nhẹ nhàng */
+    .leaf {
+      position: fixed;
+      top: -10%;
+      font-size: 20px;
+      user-select: none;
+      pointer-events: none;
+      z-index: 999;
+      animation: fall linear infinite;
+      opacity: 0.75;
+    }
+    .leaf:nth-child(1) { left: 8%; animation-duration: 12s; animation-delay: 0s; }
+    .leaf:nth-child(2) { left: 28%; animation-duration: 15s; animation-delay: 3s; font-size: 16px; }
+    .leaf:nth-child(3) { left: 55%; animation-duration: 11s; animation-delay: 5s; }
+    .leaf:nth-child(4) { left: 78%; animation-duration: 14s; animation-delay: 2s; font-size: 18px; }
+    .leaf:nth-child(5) { left: 92%; animation-duration: 13s; animation-delay: 6s; }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); }
+      50% { transform: translateY(50vh) rotate(180deg); }
+      100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    @keyframes floatPanda {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main), var(--green-medium));
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(27, 67, 50, 0.22);
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+      position: relative;
+    }
+
+    .panda-badge {
+      display: inline-block;
+      font-size: 42px;
+      animation: floatPanda 3s ease-in-out infinite;
+      margin-bottom: 6px;
+    }
+
+    header h1 {
+      margin: 4px 0 6px;
+      font-size: clamp(20px, 4vw, 30px);
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--green-pastel);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--green-light);
+      background: #ffffff;
+      color: var(--green-dark);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 10px rgba(45, 106, 79, 0.08);
+    }
+
+    .tab-btn:hover {
+      background: var(--green-pastel);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--green-main);
+      color: #ffffff;
+      border-color: var(--green-dark);
+    }
+
+    .panel {
+      display: none;
+      background: var(--card-bg);
+      border: 2px solid var(--green-pastel);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(27, 67, 50, 0.08);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      margin-top: 0;
+      color: var(--green-dark);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--green-dark);
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 2px solid #b7e4c7;
+      border-radius: 14px;
+      font-size: 15px;
+      background: #ffffff;
+      color: var(--text-dark);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--green-medium);
+      box-shadow: 0 0 0 3px rgba(116, 198, 157, 0.35);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .checkbox-item {
+      background: var(--green-bg);
+      border: 1.5px solid #b7e4c7;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-main), var(--green-medium));
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(45, 106, 79, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .club-card {
+      background: var(--green-bg);
+      border: 1.5px solid #b7e4c7;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .club-card h3 {
+      margin: 0 0 6px;
+      color: var(--green-dark);
+    }
+
+    .club-card p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .notice-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--cream);
+      border: 1.5px dashed var(--green-medium);
+      color: var(--green-dark);
+      display: none;
+    }
+
+    .notice-box.show {
+      display: block;
+    }
+
+    .edit-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--green-dark);
+      border: 2px solid var(--green-medium);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    [contenteditable="true"] {
+      outline: 2px dashed #40916c;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 2px 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="leaf">🎋</div>
+  <div class="leaf">🍃</div>
+  <div class="leaf">🎋</div>
+  <div class="leaf">🍃</div>
+  <div class="leaf">🎋</div>
+
+  <header>
+    <div class="panda-badge">🐼</div>
+    <h1 class="editable-text">Trường THCS & THPT Cô Tô</h1>
+    <p class="editable-text">Đăng ký kỳ thi tốt nghiệp THPT & Câu lạc bộ ngoại khóa • Góc Trúc Gấu Trúc</p>
+  </header>
+
+  <div class="container">
+    <div class="edit-toolbar">
+      <button type="button" class="btn-outline" id="toggleEditBtn" onclick="toggleEditMode()">
+        ✏️ Chế độ sửa nội dung nhanh trên trình duyệt
+      </button>
+    </div>
+
+    <div class="nav-tabs">
+      <button type="button" class="tab-btn active" onclick="openTab('register', this)">📝 Đăng ký dự thi</button>
+      <button type="button" class="tab-btn" onclick="openTab('sports', this)">⚽ CLB Thể thao</button>
+      <button type="button" class="tab-btn" onclick="openTab('arts', this)">🎨 CLB Nghệ thuật</button>
+    </div>
+
+    <!-- Tab 1: Đăng ký dự thi -->
+    <section id="register" class="panel active">
+      <h2 class="editable-text">📝 Phiếu Đăng Ký Dự Thi Tốt Nghiệp THPT</h2>
+      <p class="editable-text">Điền đầy đủ thông tin bên dưới để kiểm tra bản đăng ký của bạn.</p>
+
+      <form id="examForm" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="fullname">Họ và tên học sinh</label>
+          <input type="text" id="fullname" required placeholder="Ví dụ: Nguyễn Văn A">
+        </div>
+
+        <div class="form-group">
+          <label for="classname">Lớp</label>
+          <input type="text" id="classname" required placeholder="Ví dụ: 12A1">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Số điện thoại liên hệ</label>
+          <input type="tel" id="phone" required placeholder="Ví dụ: 0912345678">
+        </div>
+
+        <div class="form-group">
+          <label>Môn tự chọn / đăng ký</label>
+          <div class="checkbox-grid">
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Toán"> Toán</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Ngữ văn"> Ngữ văn</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Ngoại ngữ"> Ngoại ngữ</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Vật lí"> Vật lí</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Hóa học"> Hóa học</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Sinh học"> Sinh học</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Lịch sử"> Lịch sử</label>
+            <label class="checkbox-item"><input type="checkbox" name="subjects" value="Tin học"> Tin học</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="note">Ghi chú thêm</label>
+          <textarea id="note" rows="3" placeholder="Nhập nguyện vọng hoặc ghi chú của bạn..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary">🐼 Xác nhận thông tin đăng ký</button>
+      </form>
+
+      <div id="resultBox" class="notice-box"></div>
+    </section>
+
+    <!-- Tab 2: CLB Thể thao -->
+    <section id="sports" class="panel">
+      <h2 class="editable-text">⚽ Câu Lạc Bộ Thể Thao Trúc Xanh</h2>
+      <div class="club-card">
+        <h3 class="editable-text">🏀 Bóng rổ & Bóng chuyền</h3>
+        <p class="editable-text">Sinh hoạt chiều thứ Ba và thứ Năm hàng tuần tại sân trường. Phù hợp cho học sinh muốn rèn luyện sức bền và tinh thần đồng đội.</p>
+      </div>
+      <div class="club-card">
+        <h3 class="editable-text">🏸 Cầu lông & Điền kinh</h3>
+        <p class="editable-text">Luyện tập phản xạ, tốc độ và thể lực nhẹ nhàng sau giờ học chính khóa.</p>
+      </div>
+    </section>
+
+    <!-- Tab 3: CLB Nghệ thuật -->
+    <section id="arts" class="panel">
+      <h2 class="editable-text">🎨 Câu Lạc Bộ Nghệ Thuật Gấu Trúc</h2>
+      <div class="club-card">
+        <h3 class="editable-text">🎤 Âm nhạc, Rap & Nhảy hiện đại</h3>
+        <p class="editable-text">Nơi giao lưu sáng tác, tập luyện biểu diễn cho các chương trình văn nghệ và sự kiện của lớp, của trường.</p>
+      </div>
+      <div class="club-card">
+        <h3 class="editable-text">🖌️ Thiết kế, Poster & Truyền thông</h3>
+        <p class="editable-text">Làm poster, infographic, ảnh kỷ niệm lớp và nội dung truyền thông sáng tạo.</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let isEditing = false;
+
+    function openTab(tabId, btnEl) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function toggleEditMode() {
+      isEditing = !isEditing;
+      const editables = document.querySelectorAll('.editable-text');
+      editables.forEach(el => {
+        el.contentEditable = isEditing ? 'true' : 'false';
+      });
+      const btn = document.getElementById('toggleEditBtn');
+      btn.textContent = isEditing
+        ? '✅ Đang bật sửa chữ (bấm để khóa lại)'
+        : '✏️ Chế độ sửa nội dung nhanh trên trình duyệt';
+    }
+
+    function handleSubmit(event) {
+      event.preventDefault();
+      const fullname = document.getElementById('fullname').value.trim();
+      const classname = document.getElementById('classname').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const note = document.getElementById('note').value.trim();
+      const checked = Array.from(document.querySelectorAll('input[name="subjects"]:checked')).map(i => i.value);
+
+      const box = document.getElementById('resultBox');
+      box.innerHTML = `
+        <strong>🐼 Đã ghi nhận thông tin tạm thời trên trình duyệt:</strong><br>
+        • Họ tên: <b>${fullname}</b> — Lớp: <b>${classname}</b><br>
+        • SĐT: <b>${phone}</b><br>
+        • Môn đã chọn: <b>${checked.length ? checked.join(', ') : 'Chưa chọn'}</b><br>
+        • Ghi chú: ${note ? note : 'Không có'}
+      `;
+      box.classList.add('show');
+    }
+  </script>
+</body>
+</html>
